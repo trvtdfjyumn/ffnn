@@ -1,0 +1,306 @@
+/* Status HUD — 状态悬浮窗 */
+
+#ttsh-root {
+    position: fixed;
+    z-index: 4800;
+    left: 0;
+    top: 0;
+    font-family: var(--mainFontFamily, inherit);
+    color: var(--SmartThemeBodyColor, #eee);
+    touch-action: manipulation;
+}
+
+#ttsh-root * {
+    box-sizing: border-box;
+}
+
+#ttsh-root .ttsh-win {
+    width: min(272px, calc(100vw - 16px));
+    background: var(--SmartThemeBlurTintColor, rgba(20, 20, 26, 0.94));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    user-select: none;
+}
+
+#ttsh-root.is-dragging .ttsh-win {
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+    border-color: var(--SmartThemeQuoteColor, #c9a45c);
+}
+
+/* ---- 标题栏 ---- */
+
+#ttsh-root .ttsh-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px 8px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: grab;
+    touch-action: none;
+}
+
+#ttsh-root.is-dragging .ttsh-head {
+    cursor: grabbing;
+}
+
+#ttsh-root .ttsh-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+#ttsh-root .ttsh-title i {
+    color: var(--SmartThemeQuoteColor, #c9a45c);
+}
+
+#ttsh-root .ttsh-mini {
+    flex: 1;
+    text-align: right;
+    font-size: 11px;
+    opacity: 0.62;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#ttsh-root .ttsh-head-actions {
+    display: inline-flex;
+    gap: 4px;
+}
+
+#ttsh-root .ttsh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0.78;
+}
+
+#ttsh-root .ttsh-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    opacity: 1;
+}
+
+/* ---- 主体 ---- */
+
+#ttsh-root .ttsh-body {
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 46vh;
+    overflow-y: auto;
+}
+
+#ttsh-root.is-collapsed .ttsh-body,
+#ttsh-root.is-collapsed .ttsh-foot {
+    display: none;
+}
+
+#ttsh-root .ttsh-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 2px 0;
+}
+
+#ttsh-root .ttsh-label {
+    flex: 0 0 auto;
+    max-width: 76px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    opacity: 0.85;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#ttsh-root .ttsh-label:hover {
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 1;
+}
+
+#ttsh-root .ttsh-blocks {
+    flex: 1;
+    display: flex;
+    gap: 3px;
+    min-width: 40px;
+}
+
+#ttsh-root .ttsh-block {
+    flex: 1;
+    min-width: 8px;
+    height: 15px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    transition: background 90ms ease, border-color 90ms ease;
+}
+
+#ttsh-root .ttsh-block.is-on {
+    background: var(--SmartThemeQuoteColor, #c9a45c);
+    border-color: var(--SmartThemeQuoteColor, #c9a45c);
+    box-shadow: 0 0 6px rgba(201, 164, 92, 0.45);
+}
+
+#ttsh-root .ttsh-num {
+    flex: 0 0 auto;
+    min-width: 40px;
+    text-align: right;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+}
+
+#ttsh-root .ttsh-hint {
+    font-size: 10px;
+    opacity: 0.42;
+}
+
+#ttsh-root .ttsh-step {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#ttsh-root .ttsh-step:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- 编辑 ---- */
+
+#ttsh-root .ttsh-edit {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+#ttsh-root .ttsh-input {
+    min-width: 0;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font-size: 12px;
+}
+
+#ttsh-root .ttsh-input:focus {
+    outline: none;
+    border-color: var(--SmartThemeQuoteColor, #c9a45c);
+}
+
+#ttsh-root .ttsh-input-max {
+    width: 52px;
+}
+
+#ttsh-root .ttsh-select {
+    width: 76px;
+}
+
+#ttsh-root .ttsh-addform {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px 8px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.12);
+}
+
+#ttsh-root .ttsh-addform .ttsh-input {
+    flex: 1;
+}
+
+/* ---- 底栏 ---- */
+
+#ttsh-root .ttsh-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#ttsh-root .ttsh-add {
+    font-size: 11px;
+}
+
+#ttsh-root .ttsh-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    opacity: 0.68;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#ttsh-root .ttsh-toggle input {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: var(--SmartThemeQuoteColor, #c9a45c);
+}
+
+/* ---- 提示 ---- */
+
+#ttsh-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    z-index: 4900;
+    transform: translate(-50%, 12px);
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(18, 18, 22, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f2f2f2;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+#ttsh-toast.is-show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
