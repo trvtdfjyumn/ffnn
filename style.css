@@ -1,303 +1,300 @@
-/* Status HUD — 状态悬浮窗 */
+/* 状态面板 v2 */
 
 #ttsh-root {
     position: fixed;
-    z-index: 4800;
-    left: 0;
-    top: 0;
-    font-family: var(--mainFontFamily, inherit);
-    color: var(--SmartThemeBodyColor, #eee);
-    touch-action: manipulation;
-}
-
-#ttsh-root * {
-    box-sizing: border-box;
-}
-
-#ttsh-root .ttsh-win {
-    width: min(272px, calc(100vw - 16px));
-    background: var(--SmartThemeBlurTintColor, rgba(20, 20, 26, 0.94));
-    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(6px);
-    overflow: hidden;
-    user-select: none;
-}
-
-#ttsh-root.is-dragging .ttsh-win {
-    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
-    border-color: var(--SmartThemeQuoteColor, #c9a45c);
-}
-
-/* ---- 标题栏 ---- */
-
-#ttsh-root .ttsh-head {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 8px 8px 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    cursor: grab;
+    z-index: 30000;
     touch-action: none;
 }
 
-#ttsh-root.is-dragging .ttsh-head {
-    cursor: grabbing;
+#ttsh-root .ttsh-win {
+    width: 300px;
+    max-width: 92vw;
+    border-radius: 14px;
+    background: rgba(22, 23, 28, 0.94);
+    color: #e9ecf2;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+    font-size: 13px;
 }
 
-#ttsh-root .ttsh-title {
-    display: inline-flex;
+#ttsh-root.is-dragging .ttsh-win {
+    opacity: 0.92;
+}
+
+.ttsh-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    cursor: grab;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ttsh-title {
+    display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
+    letter-spacing: .5px;
 }
 
-#ttsh-root .ttsh-title i {
-    color: var(--SmartThemeQuoteColor, #c9a45c);
-}
-
-#ttsh-root .ttsh-mini {
-    flex: 1;
-    text-align: right;
-    font-size: 11px;
-    opacity: 0.62;
+.ttsh-mini {
+    margin-left: auto;
+    font-size: 12px;
+    opacity: 0.75;
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-#ttsh-root .ttsh-head-actions {
-    display: inline-flex;
+.ttsh-head-actions {
+    display: flex;
     gap: 4px;
 }
 
-#ttsh-root .ttsh-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-width: 26px;
-    height: 26px;
-    padding: 0 6px;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    background: transparent;
+.ttsh-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.07);
     color: inherit;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.ttsh-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+.ttsh-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 6px 8px 0;
+}
+
+.ttsh-tabs button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: rgba(233, 236, 242, 0.6);
+    padding: 6px 4px;
+    border-radius: 8px 8px 0 0;
     font-size: 12px;
     cursor: pointer;
-    opacity: 0.78;
 }
 
-#ttsh-root .ttsh-btn:hover {
-    background: rgba(255, 255, 255, 0.09);
-    opacity: 1;
+.ttsh-tabs button.is-on {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
 }
 
-/* ---- 主体 ---- */
-
-#ttsh-root .ttsh-body {
-    padding: 6px 8px;
+.ttsh-body {
+    padding: 8px 10px 10px;
+    max-height: 52vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    max-height: 46vh;
-    overflow-y: auto;
+    gap: 6px;
 }
 
+.ttsh-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+}
+
+.ttsh-label {
+    border: none;
+    background: transparent;
+    color: rgba(233, 236, 242, 0.82);
+    padding: 2px 0;
+    min-width: 44px;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.ttsh-label:hover { color: #fff; text-decoration: underline dotted; }
+
+.ttsh-blocks {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+    max-width: 150px;
+}
+
+.ttsh-block {
+    width: 11px;
+    height: 15px;
+    border-radius: 3px;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    padding: 0;
+}
+
+.ttsh-block.is-on { background: #f0a13c; }
+
+.ttsh-num {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+    font-size: 12px;
+}
+
+.ttsh-text {
+    margin-left: auto;
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 7px;
+    color: #e9ecf2;
+    padding: 3px 7px;
+    font-size: 12px;
+    text-align: right;
+}
+
+.ttsh-step {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e9ecf2;
+    cursor: pointer;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.ttsh-step:hover { background: rgba(255, 255, 255, 0.2); }
+
+.ttsh-edit,
+.ttsh-addform {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.ttsh-input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    color: #e9ecf2;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ttsh-input-max { flex: 0 0 54px; }
+.ttsh-select { flex: 0 0 68px; }
+
+.ttsh-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    flex-wrap: wrap;
+}
+
+.ttsh-act {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e9ecf2;
+    cursor: pointer;
+}
+
+.ttsh-act:hover { background: rgba(255, 255, 255, 0.18); }
+.ttsh-act.is-primary { background: #3a6ea5; color: #fff; }
+.ttsh-act.is-primary:hover { background: #4a7fba; }
+.ttsh-act.is-ghost { background: transparent; border: 1px dashed rgba(255, 255, 255, 0.22); }
+
+.ttsh-toggle {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.ttsh-plot {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    color: #e9ecf2;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ttsh-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.ttsh-cfg { display: flex; flex-direction: column; gap: 6px; }
+
+.ttsh-cfgrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    opacity: 0.92;
+}
+
+.ttsh-cfgrow > span {
+    flex: 0 0 68px;
+    opacity: 0.75;
+}
+
+.ttsh-cfgrow > input[type="checkbox"] {
+    margin-right: auto;
+}
+
+#ttsh-root.is-collapsed .ttsh-tabs,
 #ttsh-root.is-collapsed .ttsh-body,
 #ttsh-root.is-collapsed .ttsh-foot {
     display: none;
 }
 
-#ttsh-root .ttsh-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 30px;
-    padding: 2px 0;
+#ttsh-root.is-collapsed .ttsh-win {
+    width: auto;
+    min-width: 150px;
 }
-
-#ttsh-root .ttsh-label {
-    flex: 0 0 auto;
-    max-width: 76px;
-    padding: 2px 4px;
-    border: 0;
-    border-radius: 5px;
-    background: transparent;
-    color: inherit;
-    font-size: 12px;
-    opacity: 0.85;
-    text-align: left;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-#ttsh-root .ttsh-label:hover {
-    background: rgba(255, 255, 255, 0.08);
-    opacity: 1;
-}
-
-#ttsh-root .ttsh-blocks {
-    flex: 1;
-    display: flex;
-    gap: 3px;
-    min-width: 40px;
-}
-
-#ttsh-root .ttsh-block {
-    flex: 1;
-    min-width: 8px;
-    height: 15px;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 3px;
-    background: transparent;
-    cursor: pointer;
-    transition: background 90ms ease, border-color 90ms ease;
-}
-
-#ttsh-root .ttsh-block.is-on {
-    background: var(--SmartThemeQuoteColor, #c9a45c);
-    border-color: var(--SmartThemeQuoteColor, #c9a45c);
-    box-shadow: 0 0 6px rgba(201, 164, 92, 0.45);
-}
-
-#ttsh-root .ttsh-num {
-    flex: 0 0 auto;
-    min-width: 40px;
-    text-align: right;
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    opacity: 0.9;
-}
-
-#ttsh-root .ttsh-hint {
-    font-size: 10px;
-    opacity: 0.42;
-}
-
-#ttsh-root .ttsh-step {
-    flex: 0 0 auto;
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    color: inherit;
-    font-size: 13px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-#ttsh-root .ttsh-step:hover {
-    background: rgba(255, 255, 255, 0.12);
-}
-
-/* ---- 编辑 ---- */
-
-#ttsh-root .ttsh-edit {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    width: 100%;
-}
-
-#ttsh-root .ttsh-input {
-    min-width: 0;
-    height: 26px;
-    padding: 0 6px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.25);
-    color: inherit;
-    font-size: 12px;
-}
-
-#ttsh-root .ttsh-input:focus {
-    outline: none;
-    border-color: var(--SmartThemeQuoteColor, #c9a45c);
-}
-
-#ttsh-root .ttsh-input-max {
-    width: 52px;
-}
-
-#ttsh-root .ttsh-select {
-    width: 76px;
-}
-
-#ttsh-root .ttsh-addform {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 6px 8px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.14);
-    background: rgba(0, 0, 0, 0.12);
-}
-
-#ttsh-root .ttsh-addform .ttsh-input {
-    flex: 1;
-}
-
-/* ---- 底栏 ---- */
-
-#ttsh-root .ttsh-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 6px 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
-}
-
-#ttsh-root .ttsh-add {
-    font-size: 11px;
-}
-
-#ttsh-root .ttsh-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 10px;
-    opacity: 0.68;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-#ttsh-root .ttsh-toggle input {
-    width: 13px;
-    height: 13px;
-    margin: 0;
-    accent-color: var(--SmartThemeQuoteColor, #c9a45c);
-}
-
-/* ---- 提示 ---- */
 
 #ttsh-toast {
     position: fixed;
     left: 50%;
-    bottom: 96px;
-    z-index: 4900;
+    bottom: 84px;
     transform: translate(-50%, 12px);
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(18, 18, 22, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #f2f2f2;
+    background: rgba(20, 21, 26, 0.95);
+    color: #f2f4f8;
+    padding: 8px 14px;
+    border-radius: 10px;
     font-size: 12px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 160ms ease, transform 160ms ease;
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 30001;
+    max-width: 82vw;
+    text-align: center;
 }
 
 #ttsh-toast.is-show {
